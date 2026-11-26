@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastel Quiz</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- PANTALLA INICIO -->
+        <section id="inicio" class="pantalla activa">
+
+            <div class="logo">✦</div>
+
+            <h1>Pastel Quiz</h1>
+
+            <p class="subtitulo">
+                Elige cómo quieres estudiar
+            </p>
+
+            <div class="modos">
+
+                <button class="modo normal" onclick="iniciarTest('normal')">
+                    <span class="icono">✓</span>
+
+                    <div>
+                        <h3>Modo normal</h3>
+                        <p>Comprueba las respuestas al instante.</p>
+                    </div>
+                </button>
+
+
+                <button class="modo examen" onclick="iniciarTest('examen')">
+                    <span class="icono">✎</span>
+
+                    <div>
+                        <h3>Modo examen</h3>
+                        <p>Descubre el resultado al terminar.</p>
+                    </div>
+                </button>
+
+
+                <button class="modo estudio" onclick="iniciarTest('estudio')">
+                    <span class="icono">☰</span>
+
+                    <div>
+                        <h3>Modo estudio</h3>
+                        <p>Repasa preguntas y respuestas.</p>
+                    </div>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEST -->
+        <section id="test" class="pantalla">
+
+            <header class="test-header">
+
+                <button class="volver" onclick="volverInicio()">
+                    ← Salir
+                </button>
+
+                <span id="nombreModo"></span>
+
+            </header>
+
+
+            <div class="progreso-info">
+
+                <span id="contador">
+                    Pregunta 1 de 10
+                </span>
+
+                <span id="puntuacion"></span>
+
+            </div>
+
+
+            <div class="barra">
+                <div id="barraProgreso"></div>
+            </div>
+
+
+            <div class="pregunta-card">
+
+                <span id="numeroPregunta" class="numero-pregunta">
+                    Pregunta 1
+                </span>
+
+                <h2 id="preguntaTexto">
+                    Pregunta
+                </h2>
+
+                <div id="respuestas" class="respuestas"></div>
+
+
+                <!-- Feedback modo normal -->
+                <div id="feedback" class="feedback oculto"></div>
+
+
+                <!-- Respuesta en modo estudio -->
+                <div id="respuestaEstudio" class="respuesta-estudio oculto"></div>
+
+            </div>
+
+
+            <div class="navegacion">
+
+                <button
+                    id="btnAnterior"
+                    class="btn-secundario"
+                    onclick="anteriorPregunta()"
+                >
+                    ← Anterior
+                </button>
+
+                <button
+                    id="btnSiguiente"
+                    class="btn-principal"
+                    onclick="siguientePregunta()"
+                >
+                    Siguiente →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTADOS -->
+        <section id="resultado" class="pantalla">
+
+            <div class="resultado-card">
+
+                <div class="resultado-icono">✦</div>
+
+                <h1>Test terminado</h1>
+
+                <p>Este ha sido tu resultado</p>
+
+
+                <div class="nota-circular">
+
+                    <strong id="nota">8.5</strong>
+
+                    <span>/ 10</span>
+
+                </div>
+
+
+                <div class="estadisticas">
+
+                    <div class="estadistica aciertos">
+
+                        <strong id="totalAciertos">0</strong>
+
+                        <span>Aciertos</span>
+
+                    </div>
+
+
+                    <div class="estadistica fallos">
+
+                        <strong id="totalFallos">0</strong>
+
+                        <span>Fallos</span>
+
+                    </div>
+
+
+                    <div class="estadistica porcentaje">
+
+                        <strong id="porcentaje">0%</strong>
+
+                        <span>Correctas</span>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="btn-principal grande"
+                    onclick="mostrarRevision()"
+                >
+                    Revisar respuestas
+                </button>
+
+                <button
+                    class="btn-secundario grande"
+                    onclick="volverInicio()"
+                >
+                    Volver al inicio
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- REVISIÓN -->
+        <section id="revision" class="pantalla">
+
+            <div class="revision-header">
+
+                <div>
+                    <span class="mini-texto">Resultados</span>
+
+                    <h1>Revisión del test</h1>
+                </div>
+
+                <button
+                    class="btn-secundario"
+                    onclick="volverInicio()"
+                >
+                    Inicio
+                </button>
+
+            </div>
+
+
+            <div id="listaRevision"></div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
